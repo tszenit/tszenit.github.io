@@ -602,7 +602,7 @@ footer{border-top:1px solid var(--line); display:grid; gap:.5rem}
 <div hidden aria-hidden="true"><div class="tool">
       <span class="lab">Herramienta · Capas de la Tierra</span>
       <h4>Toca cada capa y compara los dos modelos</h4>
-<div class="seg" id="lySeg"></div><label class="x-chk"><input type="checkbox" id="lyW"><span>Mostrar ondas S y su zona de sombra</span></label><div class="x-stage"><svg id="lySvg" class="x-svg" viewBox="0 0 340 200" role="img" aria-label="Corte de la Tierra"></svg></div><div class="verdict ins" id="lyOut" aria-live="polite"></div>
+<div class="seg" id="lySeg"></div><label class="x-chk" style="display:none"><input type="checkbox" id="lyW"><span></span></label><div class="x-stage"><svg id="lySvg" class="x-svg" viewBox="0 0 340 200" role="img" aria-label="Corte de la Tierra"></svg></div><div class="verdict ins" id="lyOut" aria-live="polite"></div>
     </div><div class="tool">
       <span class="lab">Herramienta · Deriva continental</span>
       <h4>Retrocede en el tiempo hasta Pangea</h4>
@@ -1312,7 +1312,7 @@ stepper('tlStep',TL.length,function(i){var g='<line x1="20" y1="40" x2="320" y2=
 /* ===== F17 · Capas de la Tierra ===== */
 (function(){
 var CH=[['cor',0,70,'Corteza','5–70 km de espesor. Continental (granito, menos densa) y oceánica (basalto, más densa). Sólida.','x-f3'],['man',70,2900,'Manto','Hasta ~2 900 km de profundidad. Silicatos de hierro y magnesio. Sólido, aunque en parte se deforma muy lentamente.','x-f5'],['nuc',2900,6371,'Núcleo','Hierro y níquel. La parte externa es líquida y la interna, sólida.','x-f1']];
-var PH=[['lit',0,100,'Litosfera','0–100 km. Rígida y dividida en placas tectónicas (corteza + parte superior del manto).','x-f3'],['ast',100,400,'Astenosfera','~100–400 km. Plástica: sus corrientes de convección mueven las placas.','x-f5'],['mes',400,2900,'Mesosfera','~400–2 900 km. Sólida y muy caliente.','x-f2'],['nex',2900,5100,'Núcleo externo','~2 900–5 100 km. <b>Líquido</b>: su movimiento genera el campo magnético. Las ondas S no lo atraviesan.','x-f3'],['nin',5100,6371,'Núcleo interno','~5 100–6 371 km. Sólido por la enorme presión, aunque supera los 5 000 °C.','x-f4']];
+var PH=[['lit',0,100,'Litosfera','0–100 km. Rígida y dividida en placas tectónicas (corteza + parte superior del manto).','x-f3'],['ast',100,400,'Astenosfera','~100–400 km. Plástica: sus corrientes de convección mueven las placas.','x-f5'],['mes',400,2900,'Mesosfera','~400–2 900 km. Sólida y muy caliente.','x-f2'],['nex',2900,5100,'Núcleo externo','~2 900–5 100 km. <b>Líquido</b>: su movimiento genera el campo magnético.','x-f3'],['nin',5100,6371,'Núcleo interno','~5 100–6 371 km. Sólido por la enorme presión, aunque supera los 5 000 °C.','x-f4']];
 var mode='fis',sel='nex',waves=false;
 function rad(d){return d<=400?92-d/400*18:74-(d-400)/(6371-400)*74}
 function draw(){var L=mode==='qui'?CH:PH,cx=62,cy=100,g='';
