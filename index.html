@@ -948,10 +948,8 @@ html{scrollbar-color:rgba(243,243,236,.35) var(--ultra-deep)}
 .z-hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .z-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--star-soft);max-width:560px}
 .z-legend span b{color:var(--star);font-weight:500}
-.z-pause{position:absolute;right:var(--gut);bottom:22px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(10,17,41,.6);color:var(--star-soft);font:500 .78rem var(--mono);cursor:pointer;transition:color 160ms ease,border-color 160ms ease}
-.z-pause svg{width:10px}
-@media (hover:hover) and (pointer:fine){.z-pause:hover{color:var(--star);border-color:var(--line-strong)}}
-@media (prefers-reduced-motion:reduce){.z-pause{display:none}.z-sky .z-orb{animation:none}}
+@media (prefers-reduced-motion:reduce){.z-sky .z-orb{animation:none}}
+.z-hero.z-off .z-sky .z-orb{animation-play-state:paused}
 .sample b{color:var(--amber);font-weight:500}
 @media (max-width:860px){
   .z-hero{min-height:auto;flex-direction:column;align-items:stretch}
@@ -1109,7 +1107,6 @@ footer a{color:var(--star-soft);text-decoration:none;padding:10px 0;display:inli
   .z-js .z-hero h1 .z-ring path{stroke-dashoffset:1;animation:draw 700ms var(--ease-out) 900ms forwards}
   .z-sky .z-orb{animation:orbit var(--t) linear infinite}
   .z-js .z-sky .z-pl{opacity:0;animation:fade 500ms var(--ease-out) forwards;animation-delay:calc(250ms + var(--i) * 70ms)}
-  .z-hero.z-paused .z-sky .z-orb{animation-play-state:paused}
 }
 @supports (interpolate-size:allow-keywords){
   @media (prefers-reduced-motion:no-preference){
@@ -1224,7 +1221,6 @@ footer a{color:var(--star-soft);text-decoration:none;padding:10px 0;display:inli
 <path d="M500 485 L503.0 497.0 L515 500 L503.0 503.0 L500 515 L497.0 503.0 L485 500 L497.0 497.0 Z" fill="#FFF4E0" opacity=".9"/>
 <text x="500" y="590" text-anchor="middle" class="z-zen-t">ZENIT</text>
 </g></svg></div>
-  <button class="z-pause" type="button" aria-pressed="false"><svg viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><rect width="3" height="12"/><rect x="7" width="3" height="12"/></svg><span>Pausar órbitas</span></button>
   <div class="z-wrap">
     <div class="z-hero-copy">
       <h1 id="h-hero">Guías PAES con feedback personal de <span class="z-ring">cada error<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 22 C 6 8, 40 3, 62 5 C 88 7, 99 14, 96 24 C 93 34, 55 38, 30 35 C 12 33, 3 27, 10 18"/></svg></span></h1>
@@ -2643,13 +2639,7 @@ window.addEventListener("hashchange", ruta); ruta();
     requestAnimationFrame(() => { const p = Math.min(Math.max(scrollY / hero.offsetHeight, 0), 1.2); sys.style.transform = `rotate(${(p * 24).toFixed(2)}deg)`; ticking = false; });
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  const pause = hero.querySelector('.z-pause');
-  pause.addEventListener('click', () => {
-    const on = hero.classList.toggle('z-paused');
-    pause.setAttribute('aria-pressed', String(on));
-    pause.querySelector('span').textContent = on ? 'Reanudar órbitas' : 'Pausar órbitas';
-    pause.querySelector('svg').innerHTML = on ? '<path d="M0 0 10 6 0 12z"/>' : '<rect width="3" height="12"/><rect x="7" width="3" height="12"/>';
-  });
+  new IntersectionObserver(([e]) => hero.classList.toggle('z-off', !e.isIntersecting)).observe(hero);
   const route = document.getElementById('route');
   const orbit = route.querySelector('.z-orbit path');
   const drawOrbit = () => {
