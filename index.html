@@ -1670,6 +1670,13 @@ const esENS = x => /-ENS(-|$)/.test(x);   // ensayos PAES: incluidos en ambos In
 const hasEje = id => prods().includes(id) || tieneInt(areaDe(id)) || (esENS(id) && hasInt());
 const hasG = code => prods().includes(code) || tieneInt(areaDe(code)) || (esENS(code) && hasInt()) || pcalGuia(code);
 const vivo = () => !!(ses && ses.t && ses.exp > Date.now() + 90000);
+const logueado = () => !!(ses && ses.e && vivo());
+/* Cambia el token de Google (dura 1 hora) por la sesión de TS Zenit (dura 60 días y se renueva en cada visita) y actualiza tus productos. */
+async function renovar() {
+  if (!vivo()) return;
+  try { const j = await api({ tipo: "mis", idToken: ses.t }); ses.p = j.productos || []; if (j.st && j.stExp) { ses.t = j.st; ses.exp = j.stExp; } saveSes(); }
+  catch (e) { if (e.message === "sesion") { ses.t = ""; saveSes(); pintarSesion(); } }
+}
 const mailOk = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
 const borrador = {};
 async function api(datos) {
@@ -1696,11 +1703,11 @@ function jwt(t) { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"
 async function alEntrar(resp) {
   const c = jwt(resp.credential), mail = String(c.email || "").toLowerCase();
   ses = { t: resp.credential, e: mail, n: c.given_name || c.name || "", exp: c.exp * 1000, p: ses && ses.e === mail ? ses.p : [] };
-  saveSes(); pintarSesion();
-  try { const j = await api({ tipo: "mis", idToken: ses.t }); ses.p = j.productos || []; saveSes(); renderEjes(); } catch (e) {}
+  saveSes(); pintarSesion(); renderEjes();
   const w = esperando; esperando = []; w.forEach(f => f.ok());
   if (layer.querySelector("[data-login]")) closeLayer();
   if (!w.length) toast("Sesión iniciada: " + ses.e);
+  await renovar(); renderEjes(); if (location.hash === "#mis-productos") try { pintarMis(); } catch (e) {}
 }
 function abrirLogin(motivo) {
   showLayer(`<div class="panel narrow" role="dialog" aria-modal="true" aria-labelledby="lgT" data-login>
@@ -1723,11 +1730,11 @@ async function conSesion(datos, motivo) {
 function conLogin(motivo, fn) { if (vivo()) return fn(); pedirSesion(motivo).then(fn, () => {}); }
 function pintarSesion() {
   const b = $("#navSes"); if (!b) return;
-  if (ses && ses.e) { b.textContent = ses.n ? ses.n.split(" ")[0] : ses.e.split("@")[0]; b.classList.remove("btn-cafe"); b.classList.add("btn-ghost"); b.title = ses.e; }
+  if (logueado()) { b.textContent = ses.n ? ses.n.split(" ")[0] : ses.e.split("@")[0]; b.classList.remove("btn-cafe"); b.classList.add("btn-ghost"); b.title = ses.e; }
   else { b.textContent = "Iniciar sesión"; b.classList.add("btn-cafe"); b.classList.remove("btn-ghost"); b.title = ""; }
 }
 function panelSesion() {
-  if (!(ses && ses.e)) return conLogin("Tus compras quedan guardadas en tu cuenta", () => {});
+  if (!logueado()) return conLogin("Tus compras quedan guardadas en tu cuenta", () => {});
   const n = prods().length;
   showLayer(`<div class="panel narrow" role="dialog" aria-modal="true" aria-labelledby="ssT">
     <div class="panel-head"><div><h3 id="ssT">Tu cuenta</h3><div class="sub">${esc(ses.e)}</div></div><button class="x" aria-label="Cerrar">×</button></div>
@@ -2057,7 +2064,7 @@ function openPay(id, code) {
       <button class="btn-link" type="button" id="payHave" style="background:none;border:0;color:var(--latte);font:600 14px var(--f-display);text-decoration:underline;cursor:pointer;padding:6px 0">Ya tengo mi código</button>
     </form></div>`);
   $("#payHave").addEventListener("click", () => openCode());
-  if (ses && ses.e) $("#payMail").value = ses.e;
+  if (logueado()) $("#payMail").value = ses.e;
   const normP = v => String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const pintar = () => { $("#payTot").innerHTML = totalHtml(); $("#payStep").innerHTML = pasoHtml(); };
   const msgP = (t, bien) => { const m = $("#payPromoMsg"); m.textContent = t; m.style.color = bien ? "var(--latte)" : "var(--muted)"; m.hidden = !t; };
@@ -2168,7 +2175,7 @@ function openCode() {
 $("#navCode").addEventListener("click", () => openCode());
 $("#navSes").addEventListener("click", () => panelSesion());
 pintarSesion();
-if (vivo()) api({ tipo: "mis", idToken: ses.t }).then(j => { ses.p = j.productos || []; saveSes(); renderEjes(); }, () => {});
+if (vivo()) renovar().then(() => { pintarSesion(); renderEjes(); });
 
 /* ---------- formulario de respuestas ---------- */
 function openForm(code) {
@@ -2210,7 +2217,7 @@ function openForm(code) {
     $("#qcount").textContent = `${n} de ${g.n}`;
     $("#prog").style.width = (100 * n / g.n) + "%";
   };
-  if (ses && ses.e) { const m = $("#fMail"); m.value = ses.e; m.readOnly = true; }
+  if (logueado()) { const m = $("#fMail"); m.value = ses.e; m.readOnly = true; }
   const bd = borrador[code];
   if (bd) {
     delete borrador[code];
@@ -2560,8 +2567,8 @@ function abrirMenu() { menuFoco = document.activeElement; pintarMenu(); menuEl.h
 function cerrarMenu(volver) { if (menuEl.hidden) return; menuEl.hidden = true; menuBg.hidden = true; $("#navMenu").setAttribute("aria-expanded", "false"); if ($("#misProd").hidden) document.body.style.overflow = ""; if (volver && menuFoco) menuFoco.focus(); }
 function pintarMenu() {
   const n = prods().length;
-  $("#menuN").textContent = !(ses && ses.e) ? "Inicia sesión para verlos" : n ? (n === 1 ? "1 producto en tu cuenta" : n + " productos en tu cuenta") : "Aún no tienes productos";
-  $("#menuSes").textContent = ses && ses.e ? "Cerrar sesión (" + ses.e + ")" : "Iniciar sesión";
+  $("#menuN").textContent = !logueado() ? "Inicia sesión para verlos" : n ? (n === 1 ? "1 producto en tu cuenta" : n + " productos en tu cuenta") : "Aún no tienes productos";
+  $("#menuSes").textContent = logueado() ? "Cerrar sesión (" + ses.e + ")" : "Iniciar sesión";
 }
 $("#navMenu").addEventListener("click", abrirMenu);
 $("#menuX").addEventListener("click", () => cerrarMenu(true));
@@ -2571,7 +2578,7 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !menuEl.
 $("#menuCode").addEventListener("click", () => { cerrarMenu(); openCode(); });
 $("#menuSes").addEventListener("click", () => {
   cerrarMenu();
-  if (!(ses && ses.e)) return conLogin("Tus compras quedan guardadas en tu cuenta", () => { if (location.hash === "#mis-productos") pintarMis(); });
+  if (!logueado()) return conLogin("Tus compras quedan guardadas en tu cuenta", () => { if (location.hash === "#mis-productos") pintarMis(); });
   try { google.accounts.id.disableAutoSelect(); } catch (e) {} ses = null; saveSes(); pintarSesion(); renderEjes(); if (location.hash === "#mis-productos") pintarMis(); toast("Cerraste sesión");
 });
 function irAEje(id) {
@@ -2597,9 +2604,9 @@ function itemMis(p) {
   return { g: "Otros", c: "#94A3B8", t: p, d: "Producto activado en tu cuenta", a: "" };
 }
 function pintarMis() {
-  const L = $("#mpList"); $("#mpWho").textContent = ses && ses.e ? ses.e : "";
+  const L = $("#mpList"); $("#mpWho").textContent = logueado() ? ses.e : "";
   const vacio = (h, p, acts) => `<div class="mp-empty">${IC_BOX}<h2>${h}</h2><p>${p}</p><div class="acts">${acts}</div></div>`;
-  if (!(ses && ses.e)) { L.innerHTML = vacio("Inicia sesión para ver tus productos", "Tus compras quedan guardadas en tu cuenta de Google. Entra con la misma cuenta con que activaste tus códigos.", '<button class="btn btn-cafe" type="button" data-mp-login>Iniciar sesión</button>'); return; }
+  if (!logueado()) { L.innerHTML = vacio("Inicia sesión para ver tus productos", "Tus compras quedan guardadas en tu cuenta de Google. Entra con la misma cuenta con que activaste tus códigos.", '<button class="btn btn-cafe" type="button" data-mp-login>Iniciar sesión</button>'); return; }
   const ps = prods();
   if (!ps.length) { L.innerHTML = vacio("Aún no tienes ningún producto", "Cuando compres un curso, un Intensivo o una guía y actives tu código, aparecerá aquí.", '<a class="btn btn-cafe" href="#universidad">Ver cursos universitarios</a><a class="btn btn-ghost" href="#intensivo">Ver los Intensivos PAES</a><button class="btn btn-ghost" type="button" data-mp-code>Tengo un código</button>'); return; }
   const grupos = {}, orden = ["Cursos universitarios", "Intensivos PAES", "Ejes completos", "Guías", "Otros"];

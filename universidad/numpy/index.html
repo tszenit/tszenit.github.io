@@ -2817,6 +2817,7 @@ function alEntrar(resp) {
   const c = jwt(resp.credential), mail = String(c.email || "").toLowerCase();
   ses = { t: resp.credential, e: mail, n: c.given_name || c.name || "", exp: c.exp * 1000, p: ses && ses.e === mail ? (ses.p || []) : [] };
   saveSes(); pintarSes();
+  api({ tipo: "mis", idToken: resp.credential }).then(j => { if (!ses || ses.e !== mail) return; ses.p = j.productos || ses.p; if (j.st && j.stExp) { ses.t = j.st; ses.exp = j.stExp; } saveSes(); }, () => {});   // sesión de 60 días para todo tszenit.cl
   const w = esperando; esperando = [];
   const L = $("#layer"); L.hidden = true; L.innerHTML = ""; document.body.style.overflow = "";
   w.forEach(f => f.ok());

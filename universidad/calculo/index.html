@@ -347,6 +347,12 @@ const LS = "tsz_ses";
 let ses = null; try { ses = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) { ses = null; }
 function saveSes() { try { ses ? localStorage.setItem(LS, JSON.stringify(ses)) : localStorage.removeItem(LS); } catch (e) {} }
 const vivo = () => !!(ses && ses.t && ses.exp > Date.now() + 90000);
+/* Cambia el token de Google (dura 1 hora) por la sesión de TS Zenit (dura 60 días y se renueva en cada visita) y actualiza tus productos. */
+async function renovar() {
+  if (!vivo()) return;
+  try { const j = await api({ tipo: "mis", idToken: ses.t }); ses.p = j.productos || []; if (j.st && j.stExp) { ses.t = j.st; ses.exp = j.stExp; } saveSes(); }
+  catch (e) { if (e.message === "sesion") { ses.t = ""; saveSes(); pintarSes(); } }
+}
 async function api(datos) {
   if (!CFG.endpoint) throw new Error("sin_endpoint");
   let j; try { const r = await fetch(CFG.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(datos) }); j = await r.json(); }
@@ -368,7 +374,7 @@ function jwt(t) { const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"
 function alEntrar(resp) {
   const c = jwt(resp.credential), mail = String(c.email || "").toLowerCase();
   ses = { t: resp.credential, e: mail, n: c.given_name || c.name || "", exp: c.exp * 1000, p: ses && ses.e === mail ? ses.p : [] };
-  saveSes(); pintarSes(); closeLayer(true);
+  saveSes(); pintarSes(); closeLayer(true); renovar();
   const w = esperando; esperando = []; w.forEach(f => f.ok());
   if (!w.length) cargar();
 }
@@ -380,7 +386,7 @@ function pedirSesion(motivo) {
   return new Promise((ok, no) => {
     esperando.push({ ok, no });
     showLayer(`<div class="panel narrow" role="dialog" aria-modal="true" aria-labelledby="lgT"><div class="ph"><div style="flex:1"><h3 id="lgT">Inicia sesión</h3><div class="sub">${esc(motivo)}</div></div><button class="x" aria-label="Cerrar">×</button></div>
-      <div class="pb"><p class="muted" style="font-size:15px">Entra con la misma cuenta de Google con la que activaste tu Intensivo.</p><div id="gbtn" style="min-height:44px;display:flex;justify-content:center"></div></div></div>`);
+      <div class="pb"><p class="muted" style="font-size:15px">Entra con la misma cuenta de Google con la que activaste tu ${esc(A.nombre)}.</p><div id="gbtn" style="min-height:44px;display:flex;justify-content:center"></div></div></div>`);
     botonGoogle($("#gbtn"));
   });
 }
@@ -395,11 +401,11 @@ async function conSesion(datos, motivo) {
 }
 function pintarSes() {
   const b = $("#sesBtn");
-  if (ses && ses.e) { b.textContent = ses.n ? ses.n.split(" ")[0] : ses.e.split("@")[0]; b.className = "btn btn-sm btn-ghost ses"; b.title = ses.e; }
+  if (ses && ses.e && vivo()) { b.textContent = ses.n ? ses.n.split(" ")[0] : ses.e.split("@")[0]; b.className = "btn btn-sm btn-ghost ses"; b.title = ses.e; }
   else { b.textContent = "Iniciar sesión"; b.className = "btn btn-sm btn-cafe ses"; b.title = ""; }
 }
 $("#sesBtn").addEventListener("click", () => {
-  if (!(ses && ses.e)) return pedirSesion("Para entrar a tu aula").then(cargar, () => {});
+  if (!(ses && ses.e && vivo())) return pedirSesion("Para entrar a tu aula").then(cargar, () => {});
   showLayer(`<div class="panel narrow" role="dialog" aria-modal="true" aria-labelledby="ssT"><div class="ph"><div style="flex:1"><h3 id="ssT">Tu cuenta</h3><div class="sub">${esc(ses.e)}</div></div><button class="x" aria-label="Cerrar">×</button></div>
     <div class="pb"><a class="btn btn-ghost" href="/">Ir a la página principal</a><button class="btn btn-ghost" type="button" id="ssOut">Cerrar sesión</button></div></div>`);
   $("#ssOut").addEventListener("click", () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} ses = null; saveSes(); pintarSes(); closeLayer(); D = null; vista("land"); gate("login"); });
@@ -719,6 +725,6 @@ $("#vApp").addEventListener("click", ev => {
   const v = ev.target.closest("[data-vid]"); if (v) return verVideo(v.dataset.vid);
 });
 setInterval(() => { if (D && tab === "clases" && layer.hidden) renderClases(); }, 60000);
-cargar();
+cargar(); renovar();
 </script>
 </body></html>
