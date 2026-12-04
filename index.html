@@ -946,6 +946,14 @@ html{scrollbar-color:rgba(243,243,236,.35) var(--ultra-deep)}
 .z-lead{margin-top:26px;font-size:clamp(1.06rem,1.25vw,1.2rem);color:var(--star-soft);max-width:34em}
 .z-lead b{color:var(--star);font-weight:600}
 .z-hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.z-wint{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;padding:6px 14px 6px 6px;border:1px solid rgba(147,197,253,.45);border-radius:999px;background:rgba(147,197,253,.10);color:var(--star);font-size:.9rem;text-decoration:none;font-weight:500}
+.z-wint:hover{background:rgba(147,197,253,.18)}
+.z-wint svg{width:14px;opacity:.8}
+.z-wint-tag{background:#BFDBFE;color:#0A1026;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.z-live{display:inline-flex;width:fit-content;align-self:flex-start;align-items:center;gap:8px;margin-top:12px;padding:5px 12px;border-radius:999px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);color:var(--star);font-size:.85rem;font-weight:600}
+.z-live-dot{width:8px;height:8px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:zlive 1.8s infinite}
+@keyframes zlive{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+@media (prefers-reduced-motion:reduce){.z-live-dot{animation:none}}
 .z-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--star-soft);max-width:560px}
 .z-legend span b{color:var(--star);font-weight:500}
 @media (prefers-reduced-motion:reduce){.z-sky .z-orb{animation:none}}
@@ -1223,16 +1231,18 @@ footer a{color:var(--star-soft);text-decoration:none;padding:10px 0;display:inli
 </g></svg></div>
   <div class="z-wrap">
     <div class="z-hero-copy">
+      <a class="z-wint" href="#intensivo"><span class="z-wint-tag">Nuevo</span>Intensivos de Invierno · PAES de Invierno 2027<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a>
       <h1 id="h-hero">Guías PAES con feedback personal de <span class="z-ring">cada error<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 22 C 6 8, 40 3, 62 5 C 88 7, 99 14, 96 24 C 93 34, 55 38, 30 35 C 12 33, 3 27, 10 18"/></svg></span></h1>
       <p class="z-lead">Descarga la guía, imprímela y respóndela. Envía tu hoja de respuestas y recibe <b>un informe a tu nombre</b> que explica qué falló en cada pregunta, más una guía de refuerzo armada para ti.</p>
       <div class="z-hero-acts">
-        <a class="z-btn z-btn-amber" href="#intensivo">Intensivo Matemática <span class="z-mono">$9.990</span></a>
-        <a class="z-btn z-btn-line" href="#intensivo">Intensivo Ciencias <span class="z-mono">$9.990</span></a>
+        <a class="z-btn z-btn-amber" href="#intensivo">Intensivo Matemática <span class="z-mono">$39.990</span></a>
+        <a class="z-btn z-btn-line" href="#intensivo">Intensivo Ciencias <span class="z-mono">$39.990</span></a>
       </div>
       <div class="z-legend z-mono">
-        <span><b>−33%</b> antes $14.990</span>
+        <span><b>En vivo</b> clases de Matemática</span>
+        <span><b>Videos</b> de materia</span>
         <span><b>72 h</b> hábiles por informe</span>
-        <span><b>DEMRE</b> temario 2027</span>
+        <span><b>DEMRE</b> temario PAES</span>
       </div>
     </div>
   </div>
@@ -1275,7 +1285,7 @@ footer a{color:var(--star-soft);text-decoration:none;padding:10px 0;display:inli
         <li>
           <span class="z-node z-mono" aria-hidden="true">1</span><span class="z-sr">Paso 1:</span>
           <h3>Toma tu Intensivo</h3>
-          <p>Matemática (M1 y M2) o Ciencias: cada uno trae <b>todas sus guías</b>, los ensayos PAES, el aula con material y 3 revisiones a elección.</p>
+          <p>Matemática (M1 y M2) o Ciencias: cada uno trae <b>todas sus guías</b>, los ensayos PAES, <b>videos de materia</b>, el aula con material y 3 revisiones a elección. El de Matemática suma <b>clases online en vivo</b>.</p>
         </li>
         <li>
           <span class="z-node z-mono" aria-hidden="true">2</span><span class="z-sr">Paso 2:</span>
@@ -1294,15 +1304,17 @@ footer a{color:var(--star-soft);text-decoration:none;padding:10px 0;display:inli
 
 <section class="z-sec" id="intensivo" aria-labelledby="h-int">
   <div class="z-wrap">
-    <h2 id="h-int" class="z-reveal">Intensivos PAES: todo TS Zenit hasta el día de la prueba</h2>
-    <p class="z-intro z-reveal">Matemática (M1 y M2) y Ciencias, a $9.990 cada uno: 33% menos que su precio normal de $14.990. Elige el que necesitas o toma los dos.</p>
+    <h2 id="h-int" class="z-reveal">Intensivos de Invierno: llega a la PAES de Invierno 2027 con todo listo</h2>
+    <p class="z-intro z-reveal">Si ya egresaste y vas por la PAES de Invierno, prepárate con un plan completo en un solo pago de <b>$39.990</b>. El Intensivo Matemática trae <b>clases online en vivo</b> y los dos traen <b>videos de materia</b>, todas las guías, los ensayos PAES y revisiones hechas por una persona. Elige el que necesitas o toma los dos.</p>
     <div class="z-offers">
       <article class="z-offer z-plate int-mat" aria-labelledby="h-mat">
         <svg class="z-offer-pl" viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="40" rx="52" ry="14" transform="rotate(-18 60 40)" fill="none" stroke="#E9D7B0" stroke-width="3" opacity=".7"/><circle cx="60" cy="40" r="22" fill="#D9C094"/><path d="M38 40a22 22 0 0 0 44 0z" transform="rotate(200 60 40)" fill="#0A1026" opacity=".4"/><path d="M8 40a52 14 0 0 0 104 0" transform="rotate(-18 60 40)" fill="none" stroke="#E9D7B0" stroke-width="3" opacity=".9"/></svg>
         <h3 id="h-mat">Intensivo Matemática</h3>
-        <p class="z-sub">Todo TS Zenit para M1 y M2, en un solo pago y hasta el día de la prueba.</p>
-        <div class="int-price"><div class="z-price"><span class="z-now">$9.990</span><s class="z-mono">$14.990</s><span class="z-off z-mono">−33%</span></div><p class="z-terms">Pago único · acceso hasta la PAES de admisión 2027</p></div>
+        <p class="z-sub">Todo TS Zenit para M1 y M2, ahora con clases en vivo y videos de materia, hasta el día de la PAES de Invierno 2027.</p><p class="z-live"><span class="z-live-dot" aria-hidden="true"></span>Incluye clases online en vivo</p>
+        <div class="int-price"><div class="z-price"><span class="z-now">$39.990</span><span class="z-off z-mono">Invierno 2027</span></div><p class="z-terms">Pago único · acceso hasta la PAES de Invierno 2027</p></div>
         <ul class="z-feat">
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>Clases online en vivo de M1 y M2</b><span>Clases por Zoom con un profesor TS Zenit, donde preguntas en el momento. Las fechas y el link aparecen en tu aula.</span></div></li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>Videos de materia</b><span>Cada contenido de M1 y M2 explicado en video, para verlo cuando quieras y repasar antes de la prueba.</span></div></li>
           <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>Todas las guías de M1 y M2</b><span>Normales, avanzadas y ensayos finales de cada eje, con la solución paso a paso en un QR. También las que se publiquen después.</span></div></li>
           <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>Los ensayos PAES de M1 y M2</b><span>Dos de M1 (65 preguntas) y dos de M2 (55): uno avanzado y otro experto, con puntaje, informe personal y ensayo de refuerzo.</span></div></li>
           <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>3 revisiones personalizadas a elección</b><span>Informe y guía de refuerzo en las guías que tú elijas, de M1 o de M2.</span></div></li>
@@ -1313,9 +1325,10 @@ footer a{color:var(--star-soft);text-decoration:none;padding:10px 0;display:inli
       <article class="z-offer z-plate int-cie" aria-labelledby="h-cie">
         <svg class="z-offer-pl" viewBox="0 0 120 80" aria-hidden="true"><clipPath id="cj2"><circle cx="60" cy="40" r="28"/></clipPath><circle cx="60" cy="40" r="28" fill="#C9A27C"/><g clip-path="url(#cj2)" fill="#8C6446" opacity=".55"><rect x="30" y="26" width="60" height="4"/><rect x="30" y="35" width="60" height="5"/><rect x="30" y="46" width="60" height="3.5"/><ellipse cx="70" cy="50" rx="6" ry="3.5" fill="#B5603F" opacity="1"/></g><path d="M32 40a28 28 0 0 0 56 0z" transform="rotate(210 60 40)" fill="#0A1026" opacity=".4"/></svg>
         <h3 id="h-cie">Intensivo Ciencias</h3>
-        <p class="z-sub">Física, Química y Biología para la PAES de Ciencias, en un solo pago y hasta el día de la prueba.</p>
-        <div class="int-price"><div class="z-price"><span class="z-now">$9.990</span><s class="z-mono">$14.990</s><span class="z-off z-mono">−33%</span></div><p class="z-terms">Pago único · acceso hasta la PAES de admisión 2027</p></div>
+        <p class="z-sub">Física, Química y Biología con videos de materia, hasta el día de la PAES de Invierno 2027.</p>
+        <div class="int-price"><div class="z-price"><span class="z-now">$39.990</span><span class="z-off z-mono">Invierno 2027</span></div><p class="z-terms">Pago único · acceso hasta la PAES de Invierno 2027</p></div>
         <ul class="z-feat">
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>Videos de materia</b><span>Física, Química y Biología explicadas en video, para avanzar a tu ritmo y repasar antes de la prueba.</span></div></li>
           <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>Todas las guías de Ciencias</b><span>Física, Química y Biología: normales, avanzadas y ensayos finales de cada eje, con la solución en un QR.</span></div></li>
           <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>Los ensayos PAES de Ciencias</b><span>Dos por mención (80 preguntas c/u): uno avanzado y otro experto, con puntaje, informe personal y ensayo de refuerzo.</span></div></li>
           <li><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1 L13.2 8.8 L21 11 L13.2 13.2 L11 21 L8.8 13.2 L1 11 L8.8 8.8 Z" fill="currentColor"/></svg><div><b>3 revisiones personalizadas a elección</b><span>Repártelas como quieras entre Física, Química y Biología.</span></div></li>
@@ -1463,7 +1476,7 @@ footer a{color:var(--star-soft);text-decoration:none;padding:10px 0;display:inli
           <div class="sect" id="p-terminos"><h3>Términos de compra</h3><ul>
             <li>Las guías PAES se venden solo dentro de los Intensivos; ya no se venden ejes ni guías sueltas. Quien compró antes un eje o una guía la conserva en su cuenta, con su revisión. El precio que pagas es el que muestra la tienda al momento de la compra.</li>
             <li>Puedes descargar e imprimir las guías para tu estudio. No está permitido revenderlas ni publicarlas como material propio.</li>
-            <li>Hay dos Intensivos que se compran por separado, cada uno a $9.990 (precio normal $14.990, con 33% de descuento) y con acceso hasta la PAES de admisión 2027: el Intensivo Matemática (guías de M1 y M2, 3 revisiones a elección entre M1 y M2 y su aula con material) y el Intensivo Ciencias (guías de Física, Química y Biología, 3 revisiones a elección entre las tres asignaturas y su aula con material). Las revisiones adicionales se compran desde el aula. Cada uno incluye los ensayos PAES de su área en su aula: el de Matemática, dos de M1 y dos de M2; el de Ciencias, dos por cada mención (Física, Química y Biología). Enviar un ensayo no descuenta revisiones. No admiten códigos promocionales.</li>
+            <li>Hay dos Intensivos que se compran por separado, cada uno a $39.990 y con acceso hasta la PAES de Invierno 2027: el Intensivo Matemática (clases online en vivo, videos de materia, guías de M1 y M2, 3 revisiones a elección entre M1 y M2 y su aula con material) y el Intensivo Ciencias (videos de materia, guías de Física, Química y Biología, 3 revisiones a elección entre las tres asignaturas y su aula con material; no incluye clases en vivo). Las revisiones adicionales se compran desde el aula. Cada uno incluye los ensayos PAES de su área en su aula: el de Matemática, dos de M1 y dos de M2; el de Ciencias, dos por cada mención (Física, Química y Biología). Enviar un ensayo no descuenta revisiones. No admiten códigos promocionales.</li>
             <li>El material de cada Intensivo (apuntes interactivos, apuntes a mano y slides) es de uso personal y se abre solo con la cuenta de Google que tiene ese Intensivo. No está permitido compartir la cuenta ni copiar o distribuir el material.</li>
             <li>El informe se envía dentro de 72 horas hábiles desde que recibimos tu hoja de respuestas.</li>
             <li>Si tienes cualquier problema con tu compra, escríbenos a trabajotszenit@gmail.com y lo resolvemos contigo.</li>
@@ -1525,10 +1538,10 @@ const ensEje = (e, p) => Math.round(e.guias.length * p * 0.9 / 100) * 100 - 10; 
 const packOf = e => /-ENS$/.test(e.id) ? ensEje(e, PRECIO) : OFERTA ? rebaja(baseEje(e)) : baseEje(e);
 const IC_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7"/></svg>';
 const IC_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-const PRECIO_INT = 9990, INT_ID = "TSZ-INT-MAT";   // Intensivos (no admiten códigos promocionales)
+const PRECIO_INT = 39990, INT_ID = "TSZ-INT-MAT";   // Intensivos (no admiten códigos promocionales)
 const INTENSIVOS = {
-  "TSZ-INT-MAT": { area: "MAT", nombre: "Intensivo Matemática", sub: "M1 + M2", res: ["Todas las guías de M1 y M2, también las que se publiquen", "Los ensayos PAES de M1 y M2, con informe y ensayo de refuerzo", "3 revisiones personalizadas con tutor virtual, a elección entre M1 y M2", "Aula online con material exclusivo de M1 y M2"] },
-  "TSZ-INT-CIE": { area: "CIE", nombre: "Intensivo Ciencias", sub: "Física · Química · Biología", res: ["Todas las guías de Física, Química y Biología, también las que se publiquen", "Los ensayos PAES de Ciencias por mención, con informe y ensayo de refuerzo", "3 revisiones personalizadas con tutor virtual, a elección entre Física, Química y Biología", "Aula online con material exclusivo de Ciencias"] }
+  "TSZ-INT-MAT": { area: "MAT", nombre: "Intensivo Matemática", sub: "M1 + M2 · Invierno 2027", res: ["Clases online en vivo de M1 y M2", "Videos de materia de M1 y M2", "Todas las guías de M1 y M2, también las que se publiquen", "Los ensayos PAES de M1 y M2, con informe y ensayo de refuerzo", "3 revisiones personalizadas con tutor virtual, a elección entre M1 y M2", "Aula online con material exclusivo de M1 y M2"] },
+  "TSZ-INT-CIE": { area: "CIE", nombre: "Intensivo Ciencias", sub: "Física · Química · Biología · Invierno 2027", res: ["Videos de materia de Física, Química y Biología", "Todas las guías de Física, Química y Biología, también las que se publiquen", "Los ensayos PAES de Ciencias por mención, con informe y ensayo de refuerzo", "3 revisiones personalizadas con tutor virtual, a elección entre Física, Química y Biología", "Aula online con material exclusivo de Ciencias"] }
 };
 const areaDe = x => /^(TSZ-|MAT-)?M[12]-/.test(x) ? "MAT" : /^(TSZ-|MAT-)?(FIS|QUI|BIO)-/.test(x) ? "CIE" : "";
 const intDeArea = a => Object.keys(INTENSIVOS).find(k => INTENSIVOS[k].area === a);
@@ -2036,7 +2049,7 @@ function openPay(id, code) {
   const prod = code || e.id;
   const title = INT ? IN.nombre : code ? GUIAS[code].titulo : `${e.nombre} · eje completo`;
   const linkDe = v => (CFG.mp || {})[v] || (code && v === PRECIO ? CFG.mpGuia : "");
-  const totalHtml = () => (INTENSIVOS[id] && !code ? `<div class="sumrow"><span>Precio normal</span><span><s class="was">${fmt(14990)}</s></span></div><div class="sumrow"><span>Descuento <span class="dcto">−33%</span></span><span>−${fmt(14990 - lista)}</span></div>` : "") + (OFERTA && !INT ? `<div class="sumrow"><span>Precio normal desde el 1 de enero de 2027</span><span><s class="was">${fmt(code ? NORMAL_GUIA : normalEje(e))}</s></span></div><div class="sumrow"><span>Precio de fin de año <span class="sale">Oferta</span></span><span>${fmt(lista)}</span></div>` : "") + (promo ? `<div class="sumrow"><span>Código ${esc(promo.c)} (−${promo.d}%)</span><span>−${fmt(lista - price)}</span></div>` : "") + `<div class="sumrow"><span>Total</span><span>${fmt(price)}</span></div>`;
+  const totalHtml = () => (INTENSIVOS[id] && !code ? `<div class="sumrow"><span>Acceso</span><span>hasta la PAES de Invierno 2027</span></div>` : "") + (OFERTA && !INT ? `<div class="sumrow"><span>Precio normal desde el 1 de enero de 2027</span><span><s class="was">${fmt(code ? NORMAL_GUIA : normalEje(e))}</s></span></div><div class="sumrow"><span>Precio de fin de año <span class="sale">Oferta</span></span><span>${fmt(lista)}</span></div>` : "") + (promo ? `<div class="sumrow"><span>Código ${esc(promo.c)} (−${promo.d}%)</span><span>−${fmt(lista - price)}</span></div>` : "") + `<div class="sumrow"><span>Total</span><span>${fmt(price)}</span></div>`;
   const pasoHtml = () => { const link = linkDe(price); return `<p style="font-family:var(--f-display);font-size:14px"><b>1.</b> Paga ${fmt(price)} con Mercado Pago.${promo || (INT && !PL) ? "" : ` <span class="muted">¿Tienes un código promocional? Escríbelo abajo antes de pagar.</span>`}</p>
         ${link ? `<a class="btn btn-cafe" href="${esc(link)}" target="_blank" rel="noopener" style="margin-top:10px">Pagar ${fmt(price)} con Mercado Pago</a>`
                : `<p class="muted" style="font-size:14px;margin-top:6px">${promo ? "El pago en línea con descuento se habilita pronto" : "El pago en línea se habilita pronto"}${CFG.contacto ? `; mientras tanto escríbenos a <a href="mailto:${esc(CFG.contacto)}">${esc(CFG.contacto)}</a>` : ""}.</p>`}`; };
@@ -2500,7 +2513,7 @@ function matBloqueado(id) {
     <div class="panel-body">
       <div class="ml-top"><span class="ml-lock">${IC_LOCK}</span><p>Este material se abre <b>solo con el ${esc(I.nombre)}</b> activado en tu cuenta de Google.${conCuenta ? ` Tu cuenta ${esc(ses.e)} aún no lo tiene.` : ""}</p></div>
       <ul class="ml-list">${I.res.map(r => `<li><span>${esc(r)}</span></li>`).join("")}</ul>
-      <div class="ml-price"><b>${fmt(PRECIO_INT)}</b><span>pago único · hasta la PAES de admisión 2027</span></div>
+      <div class="ml-price"><b>${fmt(PRECIO_INT)}</b><span>pago único · hasta la PAES de Invierno 2027</span></div>
       <div class="ml-acts"><button class="btn int-btn" type="button" data-ml-buy>Quiero el ${esc(I.nombre)}</button><button class="btn btn-ghost" type="button" data-ml-tengo="${id}">${conCuenta ? "Tengo un código" : "Ya lo tengo"}</button></div>
     </div></div>`);
   layer.querySelector("[data-ml-buy]").addEventListener("click", () => { closeLayer(); try { openPay(pid); } catch (e) { toast("Pronto podrás comprar el Intensivo aquí."); } });
@@ -2593,7 +2606,7 @@ function itemMis(p) {
     return { g: "Cursos universitarios", c: P.c, t: P.nombre, d: P.sec === "*" ? "Semestre completo: " + ySecs(I.secs) : P.ev + " · " + P.t,
       a: I.aula ? A("Entrar al aula", `href="${I.aula}${P.sec === "*" ? "" : "#" + P.sec.toLowerCase()}"`, "btn-cafe") : `<span class="muted" style="font:500 13px var(--f-display)">El aula abre pronto: te avisamos por correo</span>` }; }
   if (INTENSIVOS[p]) { const N = INTENSIVOS[p];
-    return { g: "Intensivos PAES", c: "#F5A524", t: N.nombre, d: N.sub + " · acceso hasta la PAES de admisión 2027", a: AULA[N.area] ? A("Entrar al aula", `href="${AULA[N.area]}"`, "btn-cafe") : "" }; }
+    return { g: "Intensivos PAES", c: "#F5A524", t: N.nombre, d: N.sub + " · acceso hasta la PAES de Invierno 2027", a: AULA[N.area] ? A("Entrar al aula", `href="${AULA[N.area]}"`, "btn-cafe") : "" }; }
   if (EXTRAS[p]) return { g: "Intensivos PAES", c: "#F5A524", t: EXTRAS[p].nombre, d: "1 revisión para cualquier guía de tu Intensivo", a: "" };
   if (INTS[p] === "*") return { g: "Intensivos PAES", c: "#F5A524", t: "Intensivo PAES", d: "Matemática y Ciencias", a: A("Aula de Matemática", `href="${AULA.MAT}"`, "btn-cafe") + A("Aula de Ciencias", `href="${AULA.CIE}"`) };
   if (GUIAS[p]) { const r = findGuia(p), uni = r && r.p.uni, plan = n => prods().some(x => PCAL[x] && (PCAL[x].plan || "") === n), aula = /^TSZ-CAL-/.test(p) && plan("") ? PCAL_AULA : /^TSZ-PRE-/.test(p) && plan("PRE") ? PLAN_INFO.PRE.aula : /^TSZ-CON-/.test(p) && plan("CON") ? PLAN_INFO.CON.aula : "";

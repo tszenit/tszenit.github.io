@@ -25,6 +25,7 @@ window.TSZ_CONFIG = {
     71991: "https://mpago.la/1azd4c2",   // eje Cálculo 1 con código promocional (−10 %)
     79990: "https://mpago.la/2wdUgNN",   // eje Cálculo 1 (33 guías)
     49990: "https://mpago.la/15G84w7",   // Intensivo Matemática o Ciencias
+    // 39990: "https://mpago.la/XXXX",   // Intensivos de Invierno ($39.990): crea el link en Mercado Pago, pégalo aquí y quita las dos barras del inicio
     // Precios normales (desde el 1-1-2027)
     4500:  "https://mpago.la/2TDqr3U",   // guía suelta con código promocional (−10 %)
     5000:  "https://mpago.la/1Xxykhf",   // guía suelta
