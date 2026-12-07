@@ -27,7 +27,7 @@ window.TSZ_CONFIG = {
     49990: "https://mpago.la/15G84w7",   // Intensivo Matemática o Ciencias
     // Intensivos de Invierno y Planes Anuales: crea cada link en Mercado Pago, pégalo y quita las dos barras del inicio
     // 24990: "https://mpago.la/XXXX",   // los dos Intensivos ($24.990) o un Plan Anual ($24.990)
-    // 39990: "https://mpago.la/XXXX",   // los dos Planes Anuales ($39.990)
+    39990: "https://mpago.la/2bxVtjR",   // los dos Planes Anuales ($39.990)
     // Precios normales (desde el 1-1-2027)
     4500:  "https://mpago.la/2TDqr3U",   // guía suelta con código promocional (−10 %)
     5000:  "https://mpago.la/1Xxykhf",   // guía suelta
