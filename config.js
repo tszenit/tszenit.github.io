@@ -17,7 +17,7 @@ window.TSZ_CONFIG = {
     17991: "https://mpago.la/2iLMEmC",   // ejes de 9 guías con código promocional (−10 %)
     19990: "https://mpago.la/2L6EQJX",   // Intensivo Matemática o Ciencias ($19.990) y planes universitarios completos
     22491: "https://mpago.la/2mGZMAv",   // eje de 11 guías con código promocional (−10 %)
-    24990: "https://mpago.la/2euZ6mx",   // eje de 11 guías
+    24990: "https://mpago.la/2euZ6mx",   // eje de 11 guías, los dos Intensivos de Invierno o un Plan Anual ($24.990)
     26991: "https://mpago.la/17sT6gV",   // eje de 13 guías con código promocional (−10 %)
     29990: "https://mpago.la/1hiTbDR",   // eje de 13 guías
     31491: "https://mpago.la/2YJLm9W",   // eje de 15 guías con código promocional (−10 %)
@@ -25,8 +25,6 @@ window.TSZ_CONFIG = {
     71991: "https://mpago.la/1azd4c2",   // eje Cálculo 1 con código promocional (−10 %)
     79990: "https://mpago.la/2wdUgNN",   // eje Cálculo 1 (33 guías)
     49990: "https://mpago.la/15G84w7",   // Intensivo Matemática o Ciencias
-    // Intensivos de Invierno y Planes Anuales: crea cada link en Mercado Pago, pégalo y quita las dos barras del inicio
-    // 24990: "https://mpago.la/XXXX",   // los dos Intensivos ($24.990) o un Plan Anual ($24.990)
     39990: "https://mpago.la/2bxVtjR",   // los dos Planes Anuales ($39.990)
     // Precios normales (desde el 1-1-2027)
     4500:  "https://mpago.la/2TDqr3U",   // guía suelta con código promocional (−10 %)
