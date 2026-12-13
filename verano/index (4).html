@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TS Zenit · Verano 2027 | Nivelación PAES, College UC e Ingeniería Civil UC</title>
+  <meta name="description" content="TS Zenit Verano 2027 (1 al 27 de febrero): Nivelación PAES M1 y M2, Precálculo, Biología de la Célula, Física General, Cálculo I y Química para Ingeniería. Secciones de 8 alumnos, videos, guías 100% originales y revisión personalizada." />
+  <link rel="canonical" href="https://tszenit.cl/verano" />
+  <meta property="og:title" content="TS Zenit · Verano 2027 | PAES, Precálculo, College UC e Ingeniería Civil UC" />
+  <meta property="og:description" content="Clases en vivo en secciones de 8 alumnos, videos de materia, guías 100% originales con revisión personalizada y ensayos PAES. Del 1 al 27 de febrero." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tszenit.cl/verano" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #131c2e;
+      --bg-deep: #0e1626;
+      --surface: rgba(26, 38, 63, 0.78);
+      --surface-solid: #1b2842;
+      --surface-soft: rgba(36, 52, 84, 0.55);
+      --border: rgba(186, 206, 238, 0.16);
+      --border-strong: rgba(186, 206, 238, 0.30);
+      --ink: #f8fafc;
+      --ink-soft: #d5e0f0;
+      --ink-muted: #9eb1ce;
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --coral: #fb923c;
+      --coral-strong: #f97316;
+      --coral-soft: rgba(251, 146, 60, 0.15);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #16a34a;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --shadow-card: 0 22px 54px -22px rgba(5, 10, 24, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, .display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Ambient Canvas, Aurora & Spotlight */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      opacity: 0.24;
+      animation: floatOrb 20s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 540px; height: 540px; background: #14b8a6; top: -160px; left: -110px; }
+    .orb-2 { width: 480px; height: 480px; background: #f97316; top: 28%; right: -150px; opacity: 0.17; animation-duration: 25s; }
+    .orb-3 { width: 520px; height: 520px; background: #8b5cf6; bottom: -170px; left: 22%; opacity: 0.18; animation-duration: 22s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(34px, -26px) scale(1.07); }
+      100% { transform: translate(-22px, 30px) scale(0.96); }
+    }
+
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(640px circle at var(--mx, 50%) var(--my, 18%), rgba(45, 212, 191, 0.08), transparent 65%);
+    }
+
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal), var(--coral), var(--violet));
+      z-index: 90;
+      transition: width 0.08s linear;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(19, 28, 46, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--coral));
+      display: grid;
+      place-items: center;
+      color: #0b1322;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: 0 0 24px rgba(45, 212, 191, 0.32);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-text span:first-child { font-size: 0.96rem; letter-spacing: -0.02em; }
+    .brand-text span:last-child { font-size: 0.68rem; color: var(--teal); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+    .nav-links a { position: relative; transition: color 0.18s ease; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--teal), var(--coral));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #04130a;
+      font-weight: 700;
+      box-shadow: 0 10px 28px -8px rgba(34, 197, 94, 0.45);
+    }
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -8px rgba(34, 197, 94, 0.62);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #38bdf8);
+      color: #091322;
+      font-weight: 700;
+      box-shadow: 0 10px 28px -10px rgba(45, 212, 191, 0.5);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral), #f59e0b);
+      color: #160c04;
+      font-weight: 700;
+      box-shadow: 0 10px 26px -10px rgba(251, 146, 60, 0.5);
+    }
+    .btn-coral:hover { transform: translateY(-2px); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.36);
+      transform: translateY(-1px);
+    }
+    .btn-sm { padding: 8px 13px; font-size: 0.82rem; border-radius: 10px; }
+
+    /* Hero */
+    .hero { padding: 56px 0 38px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      color: var(--teal);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 10px var(--coral);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.1vw, 3.2rem);
+      line-height: 1.08;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .grad-text {
+      background: linear-gradient(110deg, #ffffff 8%, var(--teal) 48%, var(--coral) 92%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      color: var(--ink-soft);
+      font-size: 1rem;
+      max-width: 56ch;
+      margin-bottom: 22px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+
+    /* Quick Shortcut Chips */
+    .shortcuts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .shortcuts-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chip:hover { border-color: var(--border-strong); color: #fff; }
+    .chip.active {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(251, 146, 60, 0.2));
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .metric strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .metric span { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Interactive Hero Program Stage */
+    .stage-card {
+      background: linear-gradient(180deg, rgba(28, 41, 68, 0.92), rgba(18, 28, 48, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(45,212,191,0.5), transparent 45%, rgba(251,146,60,0.45));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .stage-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .stage-dots { display: flex; gap: 6px; }
+    .stage-dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+    .stage-tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(14, 22, 38, 0.6);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .stage-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .stage-tab.active {
+      background: rgba(45, 212, 191, 0.22);
+      color: #fff;
+    }
+    .stage-viewport {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      min-height: 332px;
+    }
+    .stage-photo-wrap {
+      position: relative;
+      height: 176px;
+      overflow: hidden;
+      background: #1b2842;
+    }
+    .stage-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .stage-card:hover .stage-photo { transform: scale(1.05); }
+    .stage-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,22,38,0.12) 0%, rgba(14,22,38,0.92) 100%);
+    }
+    .stage-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(14, 22, 38, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+    }
+    .stage-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .stage-body h3 { font-size: 1.08rem; font-weight: 800; }
+    .stage-body p { font-size: 0.83rem; color: var(--ink-soft); }
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--teal);
+      font-weight: 600;
+      gap: 8px;
+    }
+
+    /* Animated Marquee */
+    .marquee {
+      margin: 16px 0 8px;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(26, 38, 63, 0.42);
+      padding: 13px 0;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 36px;
+      width: max-content;
+      animation: marquee 30s linear infinite;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 10px; }
+    .marquee-track i { width: 5px; height: 5px; border-radius: 50%; background: var(--coral); display: inline-block; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .sec-head p {
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+      max-width: 58ch;
+      margin-top: 5px;
+    }
+
+    /* 4 Program Cards (3D Tilt + Theme Photos) */
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+      perspective: 1100px;
+    }
+    .prog-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transform-style: preserve-3d;
+      text-align: left;
+    }
+    .prog-card:hover { border-color: rgba(45, 212, 191, 0.5); }
+    .prog-card.active {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 1px var(--teal), 0 18px 40px -18px rgba(45, 212, 191, 0.35);
+    }
+    .prog-media {
+      position: relative;
+      height: 122px;
+      overflow: hidden;
+      background: #1b2842;
+    }
+    .prog-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .prog-card:hover .prog-media img { transform: scale(1.07); }
+    .prog-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,22,38,0.12), rgba(19,28,46,0.92));
+    }
+    .prog-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(14, 22, 38, 0.78);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--teal);
+    }
+    .prog-badge.coral { color: var(--coral); }
+    .prog-badge.violet { color: var(--violet); }
+    .prog-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .prog-title { font-weight: 800; font-size: 0.96rem; color: #fff; }
+    .prog-sub { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Expanded Program Detail Panel */
+    .program-panel {
+      background: linear-gradient(135deg, rgba(27, 40, 66, 0.92), rgba(18, 28, 48, 0.94));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 24px;
+      animation: fadeSwap 0.25s ease;
+    }
+    @keyframes fadeSwap {
+      from { opacity: 0.55; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-audience {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .panel-header h3 { font-size: 1.38rem; font-weight: 800; margin-bottom: 8px; }
+    .panel-desc { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 18px; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .feature-item {
+      background: rgba(14, 22, 38, 0.52);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 13px;
+    }
+    .feature-item strong { display: block; font-size: 0.85rem; color: #fff; margin-bottom: 2px; }
+    .feature-item span { font-size: 0.79rem; color: var(--ink-soft); }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .panel-side {
+      background: rgba(14, 22, 38, 0.58);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .side-block h4 {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .subject-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .subject-pill {
+      font-size: 0.79rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: #fff;
+    }
+    .schedule-mini { display: grid; gap: 8px; }
+    .schedule-line {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .schedule-line span { color: var(--coral); font-weight: 700; white-space: nowrap; }
+    .price-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .price-line { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .price-line strong { color: #fff; font-size: 0.96rem; }
+
+    /* Interactive Schedule Grid (6 separate days: Mon–Sat in 2 clean rows of 3) */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .day-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .day-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; }
+    .day-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .day-tag.coral { background: var(--coral-soft); color: var(--coral); }
+    .day-tag.violet { background: var(--violet-soft); color: var(--violet); }
+    .day-tag.sky { background: var(--sky-soft); color: var(--sky); }
+    .day-course { font-size: 0.92rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .day-note { font-size: 0.78rem; color: var(--ink-muted); }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: auto; }
+    .slot-btn {
+      width: 100%;
+      padding: 9px 6px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(14, 22, 38, 0.6);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+    .slot-btn small { font-size: 0.66rem; color: var(--teal); font-weight: 700; }
+    .slot-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #091322;
+      font-weight: 700;
+    }
+    .slot-btn:hover small { color: #091322; }
+
+    /* Humanized Experience Section */
+    .human-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .editorial-photo-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 340px;
+      background: #1b2842;
+    }
+    .editorial-photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .editorial-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 22px;
+      background: linear-gradient(180deg, transparent, rgba(14, 22, 38, 0.96) 55%);
+    }
+    .editorial-caption strong { display: block; font-size: 1.06rem; margin-bottom: 4px; }
+    .editorial-caption span { font-size: 0.83rem; color: var(--ink-soft); }
+
+    .stories-stack { display: grid; gap: 13px; }
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 17px 19px;
+      display: grid;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .story-card:hover { border-color: var(--border-strong); transform: translateX(4px); }
+    .story-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .story-role { font-weight: 700; font-size: 0.93rem; }
+    .story-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--coral-soft);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.3);
+    }
+    .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.81rem; }
+    .ba-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(14, 22, 38, 0.45);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+    .ba-box.after {
+      background: rgba(45, 212, 191, 0.1);
+      border-color: rgba(45, 212, 191, 0.32);
+      color: #ccfbf1;
+    }
+    .ba-box b { display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; opacity: 0.85; }
+
+    /* Enrollment + Live Quote */
+    .enroll-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 25px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .field input, .field select {
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 0.89rem;
+      background: rgba(14, 22, 38, 0.72);
+      color: #fff;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .field input:focus, .field select:focus { border-color: var(--teal); }
+    .field select option { background: #131c2e; color: #fff; }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-option {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 13px;
+      cursor: pointer;
+      background: rgba(14, 22, 38, 0.5);
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .mode-option.active {
+      border-color: var(--teal);
+      background: rgba(45, 212, 191, 0.14);
+    }
+    .mode-option strong { display: block; color: #fff; font-size: 0.87rem; margin-bottom: 3px; }
+    .mode-option span { font-size: 0.76rem; color: var(--ink-soft); }
+
+    .quote-card {
+      background: linear-gradient(180deg, rgba(16, 25, 44, 0.96), rgba(11, 18, 32, 0.98));
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      position: sticky;
+      top: 88px;
+      box-shadow: var(--shadow-card);
+    }
+    .quote-card h3 { font-size: 1.08rem; font-weight: 800; }
+    .quote-rows {
+      display: grid;
+      gap: 9px;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .quote-row { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-soft); }
+    .quote-row strong { color: #fff; text-align: right; }
+    .quote-total { display: flex; justify-content: space-between; align-items: baseline; }
+    .quote-total span { font-size: 0.85rem; color: var(--ink-muted); }
+    .quote-total strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .quote-note { font-size: 0.79rem; color: var(--ink-muted); line-height: 1.48; }
+    .quote-actions { display: grid; gap: 9px; }
+
+    /* Compact FAQ */
+    .faq-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.89rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: '+'; color: var(--teal); font-size: 1.15rem; font-weight: 700; }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p { margin-top: 10px; font-size: 0.84rem; color: var(--ink-soft); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      margin-top: 18px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: var(--ink-soft); font-weight: 600; }
+    .footer-links a:hover { color: var(--teal); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 13, 25, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #162138;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 700px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-head h3 { font-size: 1.16rem; font-weight: 800; }
+    .modal-close {
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+    .modal-body { display: grid; gap: 12px; font-size: 0.88rem; color: var(--ink-soft); }
+    .syllabus-card {
+      background: rgba(14, 22, 38, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .syllabus-card strong { display: block; color: #fff; margin-bottom: 4px; font-size: 0.88rem; }
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .compare-table th { background: rgba(45, 212, 191, 0.12); color: #fff; font-weight: 700; }
+
+    /* Reveal & Toast */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1b2842;
+      border: 1px solid var(--teal);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 95;
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .hero-grid, .program-panel, .human-grid, .enroll-grid { grid-template-columns: 1fr; }
+      .program-grid, .schedule-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .quote-card { position: static; }
+    }
+    @media (max-width: 620px) {
+      .hero { padding: 36px 0 26px; }
+      .program-grid, .schedule-grid, .feature-grid, .before-after, .form-grid, .mode-switch, .faq-list {
+        grid-template-columns: 1fr;
+      }
+      .nav-actions .btn-glass { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a href="https://tszenit.cl/" class="brand" aria-label="TS Zenit Inicio">
+        <span class="brand-icon">TZ</span>
+        <span class="brand-text">
+          <span>TS ZENIT · Verano</span>
+          <span>tszenit.cl/verano</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#programas">Programas</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#experiencia">Método</a>
+        <a href="#inscripcion">Inscripción</a>
+        <a href="https://tszenit.cl/">tszenit.cl</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-glass btn-sm" href="https://instagram.com/tszenit" target="_blank" rel="noopener noreferrer">@tszenit</a>
+        <a class="btn btn-whatsapp btn-sm" href="#inscripcion">Inscribirme</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="pill"><span class="pill-dot"></span> Temporada Febrero · 1 al 27 de febrero 2027</span>
+          <h1>Empieza el año con <span class="grad-text">ritmo PAES y nivel UC</span> real.</h1>
+          <p class="hero-sub">
+            Clases en vivo en secciones reducidas de 8 alumnos, videos de materia, guías 100% originales
+            y revisión personalizada de cada guía para entrar con ventaja a 4° Medio, College UC o Ingeniería Civil UC.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-whatsapp" href="#inscripcion">Reservar cupo ahora</a>
+            <button type="button" class="btn btn-glass" onclick="openCompareModal()">College vs. Civil UC</button>
+            <button type="button" class="btn btn-glass" onclick="openModalitiesModal()">¿Qué trae cada plan?</button>
+          </div>
+
+          <div class="shortcuts" aria-label="Atajos por programa">
+            <span class="shortcuts-label">Atajos:</span>
+            <button type="button" class="chip active" data-shortcut="paes" onclick="selectProgram('paes', true)">PAES M1 y M2</button>
+            <button type="button" class="chip" data-shortcut="precalculo" onclick="selectProgram('precalculo', true)">Precálculo</button>
+            <button type="button" class="chip" data-shortcut="college" onclick="selectProgram('college', true)">College UC</button>
+            <button type="button" class="chip" data-shortcut="civil" onclick="selectProgram('civil', true)">Ingeniería Civil UC</button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>8 alumnos</strong>
+              <span>Máximo por sección</span>
+            </div>
+            <div class="metric">
+              <strong>$20.000</strong>
+              <span>Por clase en vivo</span>
+            </div>
+            <div class="metric">
+              <strong>+$14.990</strong>
+              <span>Tarifa fija Plan Completo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Program Stage -->
+        <div class="stage-card reveal">
+          <div class="stage-bar">
+            <div class="stage-dots">
+              <i style="background:#fb923c"></i>
+              <i style="background:#facc15"></i>
+              <i style="background:#2dd4bf"></i>
+            </div>
+            <div class="stage-tabs" role="tablist" aria-label="Vista rápida de programas">
+              <button type="button" class="stage-tab active" data-stage="paes" onclick="selectProgram('paes')">PAES</button>
+              <button type="button" class="stage-tab" data-stage="precalculo" onclick="selectProgram('precalculo')">Precálculo</button>
+              <button type="button" class="stage-tab" data-stage="college" onclick="selectProgram('college')">College</button>
+              <button type="button" class="stage-tab" data-stage="civil" onclick="selectProgram('civil')">Civil UC</button>
+            </div>
+          </div>
+          <div class="stage-viewport" id="stageViewport"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span><i></i>1 al 27 de febrero 2027</span>
+        <span><i></i>6 ramos · 1 día exclusivo para cada uno</span>
+        <span><i></i>Secciones de 8 alumnos</span>
+        <span><i></i>Guías 100% originales</span>
+        <span><i></i>Revisión personalizada por una persona</span>
+        <span><i></i>Videos de materia incluidos</span>
+        <span><i></i>Ensayos PAES reales en M1 y M2</span>
+        <span><i></i>1 al 27 de febrero 2027</span>
+        <span><i></i>6 ramos · 1 día exclusivo para cada uno</span>
+        <span><i></i>Secciones de 8 alumnos</span>
+        <span><i></i>Guías 100% originales</span>
+        <span><i></i>Revisión personalizada por una persona</span>
+        <span><i></i>Videos de materia incluidos</span>
+        <span><i></i>Ensayos PAES reales en M1 y M2</span>
+      </div>
+    </div>
+
+    <!-- Programas -->
+    <section id="programas">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">4 Programas de Verano</span>
+          <h2>Elige tu ruta y revisa qué incluye</h2>
+          <p>Toca cualquier tarjeta para ver el detalle completo, los ramos por separado, sus días y el temario.</p>
+        </div>
+        <button type="button" class="btn btn-glass btn-sm" onclick="openCompareModal()">Comparar College vs. Civil UC</button>
+      </div>
+
+      <div class="program-grid reveal" id="programGrid"></div>
+      <div id="programPanel" class="program-panel reveal" aria-live="polite"></div>
+    </section>
+
+    <!-- Horarios de Febrero: 6 días independientes -->
+    <section id="horarios">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Calendario 1 al 27 de febrero · Lunes a Sábado</span>
+          <h2>Un día completo y separado para cada ramo</h2>
+          <p>Biología de la Célula y Física General tienen días independientes. Haz clic en cualquier horario para preseleccionarlo en tu inscripción.</p>
+        </div>
+      </div>
+
+      <div class="schedule-grid reveal">
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-name">Lunes</span>
+            <span class="day-tag">PAES</span>
+          </div>
+          <div>
+            <div class="day-course">PAES Matemática M1 y M2</div>
+            <div class="day-note">3° a 4° Medio · 3 secciones de 8 alumnos</div>
+          </div>
+          <div class="slots">
+            <button type="button" class="slot-btn" onclick="pickSlot('paes','PAES M1 y M2','Lunes 10:00 hrs')"><span>10:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('paes','PAES M1 y M2','Lunes 12:00 hrs')"><span>12:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('paes','PAES M1 y M2','Lunes 16:00 hrs')"><span>16:00</span><small>Elegir</small></button>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-name">Martes</span>
+            <span class="day-tag">MAT1000</span>
+          </div>
+          <div>
+            <div class="day-course">Nivelación Precálculo</div>
+            <div class="day-note">College e Ingreso 2027 · 3 secciones de 8 alumnos</div>
+          </div>
+          <div class="slots">
+            <button type="button" class="slot-btn" onclick="pickSlot('precalculo','Precálculo (MAT1000)','Martes 10:00 hrs')"><span>10:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('precalculo','Precálculo (MAT1000)','Martes 12:00 hrs')"><span>12:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('precalculo','Precálculo (MAT1000)','Martes 16:00 hrs')"><span>16:00</span><small>Elegir</small></button>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-name">Miércoles</span>
+            <span class="day-tag violet">College UC</span>
+          </div>
+          <div>
+            <div class="day-course">Biología de la Célula (BIO141C)</div>
+            <div class="day-note">Día exclusivo de Biología · 3 secciones de 8 alumnos</div>
+          </div>
+          <div class="slots">
+            <button type="button" class="slot-btn" onclick="pickSlot('college','Biología de la Célula (BIO141C)','Miércoles 10:00 hrs')"><span>10:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('college','Biología de la Célula (BIO141C)','Miércoles 12:00 hrs')"><span>12:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('college','Biología de la Célula (BIO141C)','Miércoles 16:00 hrs')"><span>16:00</span><small>Elegir</small></button>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-name">Jueves</span>
+            <span class="day-tag sky">College UC</span>
+          </div>
+          <div>
+            <div class="day-course">Física General (FIS109C)</div>
+            <div class="day-note">Día exclusivo de Física · 3 secciones de 8 alumnos</div>
+          </div>
+          <div class="slots">
+            <button type="button" class="slot-btn" onclick="pickSlot('college','Física General (FIS109C)','Jueves 10:00 hrs')"><span>10:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('college','Física General (FIS109C)','Jueves 12:00 hrs')"><span>12:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('college','Física General (FIS109C)','Jueves 16:00 hrs')"><span>16:00</span><small>Elegir</small></button>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-name">Viernes</span>
+            <span class="day-tag coral">Civil UC</span>
+          </div>
+          <div>
+            <div class="day-course">Cálculo I (MAT1610)</div>
+            <div class="day-note">Ingeniería Civil UC · 3 secciones de 8 alumnos</div>
+          </div>
+          <div class="slots">
+            <button type="button" class="slot-btn" onclick="pickSlot('civil','Cálculo I (MAT1610)','Viernes 10:00 hrs')"><span>10:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('civil','Cálculo I (MAT1610)','Viernes 12:00 hrs')"><span>12:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('civil','Cálculo I (MAT1610)','Viernes 16:00 hrs')"><span>16:00</span><small>Elegir</small></button>
+          </div>
+        </div>
+
+        <div class="day-card">
+          <div class="day-top">
+            <span class="day-name">Sábado</span>
+            <span class="day-tag coral">Civil UC</span>
+          </div>
+          <div>
+            <div class="day-course">Química para Ingeniería (QIM100E)</div>
+            <div class="day-note">Ingeniería Civil UC · 3 secciones de 8 alumnos</div>
+          </div>
+          <div class="slots">
+            <button type="button" class="slot-btn" onclick="pickSlot('civil','Química para Ingeniería (QIM100E)','Sábado 10:00 hrs')"><span>10:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('civil','Química para Ingeniería (QIM100E)','Sábado 12:00 hrs')"><span>12:00</span><small>Elegir</small></button>
+            <button type="button" class="slot-btn" onclick="pickSlot('civil','Química para Ingeniería (QIM100E)','Sábado 16:00 hrs')"><span>16:00</span><small>Elegir</small></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Humanizada -->
+    <section id="experiencia">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Acompañamiento real</span>
+          <h2>De estudiar perdido a llegar seguro a la primera prueba</h2>
+          <p>Clases cercanas dictadas por estudiantes UC que ya pasaron estos ramos, con corrección humana en cada guía.</p>
+        </div>
+      </div>
+
+      <div class="human-grid">
+        <div class="editorial-photo-card reveal">
+          <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=80"
+            alt="Estudiantes preparándose en grupo para la universidad y la PAES"
+            loading="lazy"
+          />
+          <div class="editorial-caption">
+            <strong>Grupos de 8 donde sí puedes preguntar</strong>
+            <span>Sin salas masivas de 60 personas: cada ramo tiene su propio día, su ritmo y tus guías se revisan una por una.</span>
+          </div>
+        </div>
+
+        <div class="stories-stack reveal">
+          <article class="story-card">
+            <div class="story-head">
+              <span class="story-role">Pasando de 3° a 4° Medio (PAES M1 y M2)</span>
+              <span class="story-tag">Lunes</span>
+            </div>
+            <div class="before-after">
+              <div class="ba-box"><b>Sin nivelación</b>Entras al preuniversitario en marzo con vacíos en álgebra y funciones.</div>
+              <div class="ba-box after"><b>Con TS Zenit Verano</b>Llegas con ritmo PAES real, ensayos hechos y tus errores ya detectados.</div>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-head">
+              <span class="story-role">Entrando a College UC</span>
+              <span class="story-tag">Mar · Mié · Jue</span>
+            </div>
+            <div class="before-after">
+              <div class="ba-box"><b>Sin preparación</b>El choque de Precálculo, Biología y Física pega directo en las primeras interrogaciones.</div>
+              <div class="ba-box after"><b>Con TS Zenit Verano</b>Trabajas cada ramo por separado en su día y cuidas tu promedio desde el inicio.</div>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-head">
+              <span class="story-role">Entrando a Ingeniería Civil UC</span>
+              <span class="story-tag">Viernes y Sábado</span>
+            </div>
+            <div class="before-after">
+              <div class="ba-box"><b>Sin preparación</b>Límites, derivadas y estequiometría avanzan demasiado rápido el primer mes.</div>
+              <div class="ba-box after"><b>Con TS Zenit Verano</b>Entrenas con guías de desarrollo tipo I1 y feedback paso a paso antes de entrar a clases.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inscripción Rápida -->
+    <section id="inscripcion">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Reserva en 20 segundos</span>
+          <h2>Arma tu plan e inscríbete por WhatsApp</h2>
+          <p>Selecciona tu programa, ramo específico, horario y modalidad. El horario se ajusta automáticamente al día de cada ramo.</p>
+        </div>
+      </div>
+
+      <div class="enroll-grid reveal">
+        <div class="glass-card">
+          <form id="enrollForm" class="form-grid" onsubmit="event.preventDefault(); sendToWhatsApp();">
+            <div class="field">
+              <label for="studentName">Nombre del estudiante</label>
+              <input id="studentName" type="text" placeholder="Ej: Sofía González" oninput="updateQuote()" />
+            </div>
+
+            <div class="field">
+              <label for="roleSelect">¿Quién escribe?</label>
+              <select id="roleSelect" onchange="updateQuote()">
+                <option value="Estudiante">Estudiante</option>
+                <option value="Apoderado/a">Apoderado/a</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="programSelect">Programa</label>
+              <select id="programSelect" onchange="onProgramSelectChange()">
+                <option value="paes">Nivelación PAES M1 y M2 (3° a 4° Medio)</option>
+                <option value="precalculo">Nivelación Precálculo (MAT1000)</option>
+                <option value="college">Primer Semestre College UC</option>
+                <option value="civil">Primer Semestre Ingeniería Civil UC</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="subjectSelect">Ramo (cursos independientes)</label>
+              <select id="subjectSelect" onchange="onSubjectChange()"></select>
+            </div>
+
+            <div class="field">
+              <label for="slotSelect">Horario disponible del ramo</label>
+              <select id="slotSelect" onchange="updateQuote()"></select>
+            </div>
+
+            <div class="field">
+              <label for="classesCount">Cantidad de clases</label>
+              <select id="classesCount" onchange="updateQuote()">
+                <option value="4" selected>4 clases (mes completo de febrero)</option>
+                <option value="1">1 clase</option>
+                <option value="2">2 clases</option>
+                <option value="3">3 clases</option>
+                <option value="8">8 clases (2 ramos o doble frecuencia)</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label>Modalidad</label>
+              <div class="mode-switch">
+                <button type="button" class="mode-option active" id="modeFull" onclick="setMode('completo')">
+                  <strong>Plan Completo (+ $14.990 tarifa fija)</strong>
+                  <span>Clases en vivo + videos + guías 100% originales + revisión personalizada (+ ensayos en PAES)</span>
+                </button>
+                <button type="button" class="mode-option" id="modeClasses" onclick="setMode('clases')">
+                  <strong>Solo Clases en Vivo ($20.000/clase)</strong>
+                  <span>Participación en las sesiones en vivo en sección de 8 alumnos</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="quote-card" aria-label="Resumen de inscripción">
+          <h3>Resumen de tu inscripción</h3>
+          <div class="quote-rows">
+            <div class="quote-row"><span>Programa</span><strong id="qProgram">Nivelación PAES M1 y M2</strong></div>
+            <div class="quote-row"><span>Ramo</span><strong id="qSubject">PAES M1 y M2</strong></div>
+            <div class="quote-row"><span>Horario</span><strong id="qSlot">Lunes 10:00 hrs</strong></div>
+            <div class="quote-row"><span>Clases (<span id="qCount">4</span> × $20.000)</span><strong id="qClassesCost">$80.000</strong></div>
+            <div class="quote-row"><span>Material y revisión</span><strong id="qFixedCost">$14.990</strong></div>
+          </div>
+
+          <div class="quote-total">
+            <span>Total estimado</span>
+            <strong id="qTotal">$94.990</strong>
+          </div>
+
+          <p class="quote-note" id="qIncludesNote">
+            Incluye clases en vivo, videos de materia, guías 100% originales con revisión personalizada y ensayos PAES reales.
+          </p>
+
+          <div class="quote-actions">
+            <button type="button" class="btn btn-whatsapp" onclick="sendToWhatsApp()">
+              Inscribirme por WhatsApp (+56 9 7434 5004)
+            </button>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <button type="button" class="btn btn-glass btn-sm" onclick="copyPhone()">Copiar número</button>
+              <a class="btn btn-glass btn-sm" href="https://instagram.com/tszenit" target="_blank" rel="noopener noreferrer">@tszenit</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Preguntas Frecuentes -->
+    <section id="preguntas">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">Dudas rápidas</span>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>¿Biología de la Célula y Física General se toman por separado?</summary>
+          <p>Sí. Son cursos 100% independientes con días exclusivos: Biología de la Célula se dicta los miércoles y Física General los jueves, así puedes inscribir solo uno o tomar ambos sin topes.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cómo funciona la revisión personalizada de guías?</summary>
+          <p>Resuelves las guías 100% originales de TS Zenit, envías tus respuestas y una persona del equipo corrige tu desarrollo explicando qué pasó en cada error y qué practicar.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Puedo tomar más de un ramo en febrero?</summary>
+          <p>Sí. Cada ramo tiene su propio día: Lunes PAES, Martes Precálculo, Miércoles Biología, Jueves Física, Viernes Cálculo I y Sábado Química para Ingeniería.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué incluye exactamente la tarifa fija de $14.990?</summary>
+          <p>Desbloquea todo el ecosistema de apoyo del programa: videos de materia, guías 100% originales, revisión personalizada de guías y, en Nivelación PAES, ensayos reales de M1 y M2.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong style="color:#fff;">TS Zenit · Verano 2027</strong> · Extensión oficial de <a href="https://tszenit.cl/" style="text-decoration:underline; color:var(--ink-soft);">tszenit.cl</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://api.whatsapp.com/send?phone=56974345004&text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20TS%20Zenit%20Verano%202027." target="_blank" rel="noopener noreferrer">WhatsApp +56 9 7434 5004</a>
+        <a href="https://instagram.com/tszenit" target="_blank" rel="noopener noreferrer">Instagram @tszenit</a>
+        <a href="https://tszenit.cl/">tszenit.cl</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Detalle</h3>
+        <button type="button" class="modal-close" onclick="closeModal()" aria-label="Cerrar">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Número copiado: +56 9 7434 5004</div>
+
+  <script>
+    const PHONE = '56974345004';
+    const CLASS_PRICE = 20000;
+    const FIXED_FEE = 14990;
+
+    function buildWhatsAppUrl(text) {
+      return `https://api.whatsapp.com/send?phone=${PHONE}&text=${encodeURIComponent(text)}`;
+    }
+
+    // Dedicated slots per independent subject
+    const SUBJECT_SLOTS = {
+      'PAES M1 y M2': ['Lunes 10:00 hrs', 'Lunes 12:00 hrs', 'Lunes 16:00 hrs'],
+      'PAES Matemática M1': ['Lunes 10:00 hrs', 'Lunes 12:00 hrs', 'Lunes 16:00 hrs'],
+      'PAES Matemática M2': ['Lunes 10:00 hrs', 'Lunes 12:00 hrs', 'Lunes 16:00 hrs'],
+      'Precálculo (MAT1000)': ['Martes 10:00 hrs', 'Martes 12:00 hrs', 'Martes 16:00 hrs'],
+      'Biología de la Célula (BIO141C)': ['Miércoles 10:00 hrs', 'Miércoles 12:00 hrs', 'Miércoles 16:00 hrs'],
+      'Física General (FIS109C)': ['Jueves 10:00 hrs', 'Jueves 12:00 hrs', 'Jueves 16:00 hrs'],
+      'Cálculo I (MAT1610)': ['Viernes 10:00 hrs', 'Viernes 12:00 hrs', 'Viernes 16:00 hrs'],
+      'Química para Ingeniería (QIM100E)': ['Sábado 10:00 hrs', 'Sábado 12:00 hrs', 'Sábado 16:00 hrs']
+    };
+
+    const PROGRAMS = {
+      paes: {
+        name: 'Nivelación PAES M1 y M2',
+        shortTitle: 'PAES M1 y M2',
+        badge: '3° a 4° Medio',
+        badgeClass: '',
+        cardSub: 'Lunes · Incluye ensayos PAES',
+        audience: 'Estudiantes pasando de 3° a 4° Medio · 1 al 27 de febrero',
+        desc: 'Nivelación intensiva en Matemática M1 y M2 para entrar a 4° Medio con ritmo PAES real y aprovechar al máximo tu año y preuniversitario.',
+        img: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80',
+        stageFoot: 'Lunes · 10:00 · 12:00 · 16:00 hrs',
+        subjects: ['PAES M1 y M2', 'PAES Matemática M1', 'PAES Matemática M2'],
+        scheduleSummary: [
+          { label: 'Lunes · PAES M1 y M2', hours: '10:00 · 12:00 · 16:00' }
+        ],
+        features: [
+          { title: 'Clases particulares en vivo', text: 'Secciones de máximo 8 alumnos con ejercicios tipo DEMRE.' },
+          { title: 'Videos de materia', text: 'Explicaciones grabadas por eje para repasar a tu ritmo.' },
+          { title: 'Guías 100% originales con revisión', text: 'Material propio corregido de forma personalizada.' },
+          { title: 'Ensayos PAES reales', text: 'Evaluación con puntaje, análisis por habilidad y refuerzo.' }
+        ],
+        includesNote: 'Incluye clases en vivo, videos de materia, guías 100% originales con revisión personalizada y ensayos PAES reales.',
+        syllabus: [
+          { title: 'Semana 1 · Números y Álgebra base (M1)', text: 'Porcentajes, potencias, raíces, operatoria algebraica y resolución de ecuaciones e inecuaciones.' },
+          { title: 'Semana 2 · Funciones y Modelamiento (M1 / M2)', text: 'Función lineal, afín y cuadrática, lectura de gráficos, logaritmos y matemática financiera.' },
+          { title: 'Semana 3 · Geometría y Trigonometría', text: 'Teorema de Pitágoras, semejanza, áreas/volúmenes, circunferencia y razones trigonométricas.' },
+          { title: 'Semana 4 · Probabilidad, Combinatoria y Ensayo PAES', text: 'Medidas de tendencia y posición, probabilidad condicionada, suficiencia de datos y revisión de ensayo completo.' }
+        ]
+      },
+      precalculo: {
+        name: 'Nivelación Precálculo (MAT1000)',
+        shortTitle: 'Precálculo MAT1000',
+        badge: 'Ingreso 2027',
+        badgeClass: '',
+        cardSub: 'Martes · Base real UC',
+        audience: 'Ingreso Universitario 2027 · 1 al 27 de febrero',
+        desc: 'Preparación basada en el programa real de Precálculo UC (Stewart) para enfrentar el diagnóstico inicial y comenzar el primer semestre sin vacíos.',
+        img: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80',
+        stageFoot: 'Martes · 10:00 · 12:00 · 16:00 hrs',
+        subjects: ['Precálculo (MAT1000)'],
+        scheduleSummary: [
+          { label: 'Martes · Precálculo (MAT1000)', hours: '10:00 · 12:00 · 16:00' }
+        ],
+        features: [
+          { title: 'Clases particulares en vivo', text: 'Ejercicios de dificultad interrogación UC en grupos de 8.' },
+          { title: 'Videos de materia', text: 'Cápsulas ordenadas por unidad del programa MAT1000.' },
+          { title: 'Guías 100% originales', text: 'Ejercitación progresiva desde nivelación hasta nivel prueba.' },
+          { title: 'Revisión personalizada de guías', text: 'Corrección individual de desarrollo y plan de mejora.' }
+        ],
+        includesNote: 'Incluye clases en vivo, videos de materia, guías 100% originales de MAT1000 y revisión personalizada.',
+        syllabus: [
+          { title: 'Semana 1 · Números reales y Geometría analítica', text: 'Desigualdades, inecuaciones cuadráticas/racionales, valor absoluto, rectas y parábolas.' },
+          { title: 'Semana 2 · Funciones y Gráficas', text: 'Dominio y recorrido, transformaciones, funciones por tramos, composición e inversa.' },
+          { title: 'Semana 3 · Exponenciales y Logaritmos', text: 'Propiedades, ecuaciones exponenciales y logarítmicas y modelos de crecimiento.' },
+          { title: 'Semana 4 · Trigonometría y Polinomios', text: 'Circunferencia unitaria, identidades, ecuaciones trigonométricas, división de polinomios y ceros racionales.' }
+        ]
+      },
+      college: {
+        name: 'Primer Semestre College UC',
+        shortTitle: 'College UC',
+        badge: '1er Semestre UC',
+        badgeClass: 'violet',
+        cardSub: 'Mar, Mié y Jue · Ramos separados',
+        audience: 'Mechones College CCNN y MM · 1 al 27 de febrero',
+        desc: 'Cursos independientes para cada ramo científico crítico de primer semestre en College UC: Precálculo, Biología de la Célula y Física General, cada uno en su propio día.',
+        img: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80',
+        stageFoot: 'Mar Precálc. · Mié Bio · Jue Física',
+        subjects: ['Precálculo (MAT1000)', 'Biología de la Célula (BIO141C)', 'Física General (FIS109C)'],
+        scheduleSummary: [
+          { label: 'Martes · Precálculo (MAT1000)', hours: '10:00 · 12:00 · 16:00' },
+          { label: 'Miércoles · Biología de la Célula (BIO141C)', hours: '10:00 · 12:00 · 16:00' },
+          { label: 'Jueves · Física General (FIS109C)', hours: '10:00 · 12:00 · 16:00' }
+        ],
+        features: [
+          { title: 'Cursos 100% separados', text: 'Biología y Física se dictan en días distintos; tomas solo el que necesitas o todos.' },
+          { title: 'Videos de materia', text: 'Resúmenes estructurados de cada tema para repasar a tu ritmo.' },
+          { title: 'Guías 100% originales', text: 'Material propio por asignatura con nivel real de interrogación UC.' },
+          { title: 'Revisión personalizada de guías', text: 'Feedback individual en tus respuestas para corregir método y conceptos.' }
+        ],
+        includesNote: 'Incluye clases en vivo, videos de materia, guías 100% originales y revisión personalizada para el ramo elegido de College UC.',
+        syllabus: [
+          { title: 'Precálculo (MAT1000) · Martes', text: 'Desigualdades, rectas y parábolas, funciones, exponenciales/logaritmos, trigonometría y polinomios.' },
+          { title: 'Biología de la Célula (BIO141C) · Miércoles', text: 'Biomoléculas, estructura celular y organelos, transporte de membrana, bioenergética, ciclo celular y expresión génica.' },
+          { title: 'Física General (FIS109C) · Jueves', text: 'Vectores y cinemática en 1D/2D, leyes de Newton, trabajo y energía, momentum y principios de conservación.' }
+        ]
+      },
+      civil: {
+        name: 'Primer Semestre Ingeniería Civil UC',
+        shortTitle: 'Ingeniería Civil UC',
+        badge: '1er Semestre UC',
+        badgeClass: 'coral',
+        cardSub: 'Vie Cálculo I · Sáb Química Ing.',
+        audience: 'Mechones Ingeniería Civil UC · 1 al 27 de febrero',
+        desc: 'Adelanta y domina los ramos filtro del primer semestre en San Joaquín: Cálculo I los viernes y Química para Ingeniería los sábados, con el nivel real de desarrollo UC.',
+        img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',
+        stageFoot: 'Vie Cálculo I · Sáb Química Ing.',
+        subjects: ['Cálculo I (MAT1610)', 'Química para Ingeniería (QIM100E)'],
+        scheduleSummary: [
+          { label: 'Viernes · Cálculo I (MAT1610)', hours: '10:00 · 12:00 · 16:00' },
+          { label: 'Sábado · Química Ing. (QIM100E)', hours: '10:00 · 12:00 · 16:00' }
+        ],
+        features: [
+          { title: 'Clases particulares en vivo', text: 'Dictadas por estudiantes de Ingeniería UC que ya aprobaron estos ramos.' },
+          { title: 'Videos de materia', text: 'Explicaciones por unidad de teoremas, demostraciones y problemas tipo.' },
+          { title: 'Guías 100% originales', text: 'Problemas de desarrollo con el estándar real de I1, I2 e I3.' },
+          { title: 'Revisión personalizada de guías', text: 'Corrección paso a paso para evitar descuentos en evaluaciones.' }
+        ],
+        includesNote: 'Incluye clases en vivo, videos de materia, guías 100% originales y revisión personalizada para Ingeniería Civil UC.',
+        syllabus: [
+          { title: 'Cálculo I (MAT1610) · Viernes', text: 'Límites y continuidad, definición y reglas de derivación, regla de la cadena, tasas relacionadas, optimización y teorema del valor medio.' },
+          { title: 'Química para Ingeniería (QIM100E) · Sábado', text: 'Estequiometría avanzada, gases ideales, estructura atómica, enlace químico, termoquímica y equilibrio químico inicial.' }
+        ]
+      }
+    };
+
+    let currentProgram = 'paes';
+    let currentMode = 'completo';
+
+    function formatCLP(n) {
+      return '$' + Number(n).toLocaleString('es-CL');
+    }
+
+    function renderProgramCards() {
+      const grid = document.getElementById('programGrid');
+      grid.innerHTML = Object.entries(PROGRAMS).map(([key, p]) => `
+        <button type="button" class="prog-card ${key === currentProgram ? 'active' : ''}" data-card="${key}"
+          onclick="selectProgram('${key}')" onmousemove="tiltCard(event, this)" onmouseleave="resetTilt(this)">
+          <div class="prog-media">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <span class="prog-badge ${p.badgeClass}">${p.badge}</span>
+          </div>
+          <div class="prog-body">
+            <div class="prog-title">${p.shortTitle}</div>
+            <div class="prog-sub">${p.cardSub}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderStage(key) {
+      const p = PROGRAMS[key];
+      document.querySelectorAll('.stage-tab').forEach(b => b.classList.toggle('active', b.dataset.stage === key));
+      document.getElementById('stageViewport').innerHTML = `
+        <div class="stage-photo-wrap">
+          <img class="stage-photo" src="${p.img}" alt="${p.name}" />
+          <div class="stage-photo-overlay"></div>
+          <span class="stage-tag">${p.badge} · 8 alumnos</span>
+        </div>
+        <div class="stage-body">
+          <h3>${p.name}</h3>
+          <p>${p.desc}</p>
+          <div class="stage-footer">
+            <span>${p.stageFoot}</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="goToEnroll('${key}')">Inscribirme</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProgramPanel(key) {
+      const p = PROGRAMS[key];
+      const panel = document.getElementById('programPanel');
+      panel.innerHTML = `
+        <div class="panel-header">
+          <span class="panel-audience">${p.audience}</span>
+          <h3>${p.name}</h3>
+          <p class="panel-desc">${p.desc}</p>
+          <div class="feature-grid">
+            ${p.features.map(f => `
+              <div class="feature-item">
+                <strong>${f.title}</strong>
+                <span>${f.text}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-coral" onclick="goToEnroll('${key}')">Inscribirme en este programa</button>
+            <button type="button" class="btn btn-glass" onclick="openSyllabusModal('${key}')">Ver temario completo</button>
+          </div>
+        </div>
+        <div class="panel-side">
+          <div class="side-block">
+            <h4>Ramos independientes</h4>
+            <div class="subject-pills">
+              ${p.subjects.map(s => `<span class="subject-pill">${s}</span>`).join('')}
+            </div>
+            <h4>Horarios en febrero (1 al 27)</h4>
+            <div class="schedule-mini">
+              ${p.scheduleSummary.map(s => `
+                <div class="schedule-line">
+                  <strong>${s.label}</strong>
+                  <span>${s.hours}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price-line">
+              <span>Clase en vivo (grupo de 8)</span>
+              <strong>$20.000 / clase</strong>
+            </div>
+            <div class="price-line">
+              <span>Plan Completo (videos, guías y revisión${key === 'paes' ? ' + ensayos' : ''})</span>
+              <strong>+ $14.990 fijos</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectProgram(key, scrollToSection = false) {
+      if (!PROGRAMS[key]) return;
+      currentProgram = key;
+      document.querySelectorAll('.prog-card').forEach(c => c.classList.toggle('active', c.dataset.card === key));
+      document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.shortcut === key));
+      renderStage(key);
+      renderProgramPanel(key);
+
+      const sel = document.getElementById('programSelect');
+      if (sel.value !== key) {
+        sel.value = key;
+        populateFormOptions(key);
+      }
+      if (scrollToSection) {
+        document.getElementById('programas').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function populateSlotsForSubject(subjectName, preferredSlot = null) {
+      const slotSelect = document.getElementById('slotSelect');
+      const slots = SUBJECT_SLOTS[subjectName] || ['Lunes 10:00 hrs'];
+      slotSelect.innerHTML = slots.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (preferredSlot && slots.includes(preferredSlot)) {
+        slotSelect.value = preferredSlot;
+      }
+    }
+
+    function populateFormOptions(key, preferredSubject = null, preferredSlot = null) {
+      const p = PROGRAMS[key];
+      const subjectSelect = document.getElementById('subjectSelect');
+      subjectSelect.innerHTML = p.subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+      if (preferredSubject && p.subjects.includes(preferredSubject)) {
+        subjectSelect.value = preferredSubject;
+      }
+      populateSlotsForSubject(subjectSelect.value, preferredSlot);
+      updateQuote();
+    }
+
+    function onProgramSelectChange() {
+      const key = document.getElementById('programSelect').value;
+      selectProgram(key, false);
+      populateFormOptions(key);
+    }
+
+    function onSubjectChange() {
+      const subject = document.getElementById('subjectSelect').value;
+      populateSlotsForSubject(subject);
+      updateQuote();
+    }
+
+    function pickSlot(programKey, subjectName, slotLabel) {
+      selectProgram(programKey, false);
+      document.getElementById('programSelect').value = programKey;
+      populateFormOptions(programKey, subjectName, slotLabel);
+      document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function goToEnroll(programKey) {
+      selectProgram(programKey, false);
+      document.getElementById('programSelect').value = programKey;
+      populateFormOptions(programKey);
+      document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('modeFull').classList.toggle('active', mode === 'completo');
+      document.getElementById('modeClasses').classList.toggle('active', mode === 'clases');
+      updateQuote();
+    }
+
+    function updateQuote() {
+      const key = document.getElementById('programSelect').value;
+      const p = PROGRAMS[key];
+      const subject = document.getElementById('subjectSelect').value;
+      const slot = document.getElementById('slotSelect').value;
+      const count = parseInt(document.getElementById('classesCount').value, 10) || 4;
+      const classesCost = count * CLASS_PRICE;
+      const fixedCost = currentMode === 'completo' ? FIXED_FEE : 0;
+      const total = classesCost + fixedCost;
+
+      document.getElementById('qProgram').textContent = p.name;
+      document.getElementById('qSubject').textContent = subject;
+      document.getElementById('qSlot').textContent = slot;
+      document.getElementById('qCount').textContent = count;
+      document.getElementById('qClassesCost').textContent = formatCLP(classesCost);
+      document.getElementById('qFixedCost').textContent = fixedCost ? formatCLP(fixedCost) : 'No incluido';
+      document.getElementById('qTotal').textContent = formatCLP(total);
+      document.getElementById('qIncludesNote').textContent = currentMode === 'completo'
+        ? p.includesNote
+        : 'Modalidad Solo Clases: asistencia a las sesiones en vivo en sección de 8 alumnos.';
+    }
+
+    function sendToWhatsApp() {
+      const key = document.getElementById('programSelect').value;
+      const p = PROGRAMS[key];
+      const name = document.getElementById('studentName').value.trim() || 'Por confirmar';
+      const role = document.getElementById('roleSelect').value;
+      const subject = document.getElementById('subjectSelect').value;
+      const slot = document.getElementById('slotSelect').value;
+      const count = parseInt(document.getElementById('classesCount').value, 10) || 4;
+      const modeText = currentMode === 'completo'
+        ? 'Plan Completo ($20.000/clase + $14.990 tarifa fija)'
+        : 'Solo Clases en Vivo ($20.000/clase)';
+      const total = count * CLASS_PRICE + (currentMode === 'completo' ? FIXED_FEE : 0);
+
+      const message = [
+        'Hola, quiero inscribirme en TS Zenit Verano 2027:',
+        `• Estudiante: ${name} (consulta como ${role})`,
+        `• Programa: ${p.name}`,
+        `• Ramo: ${subject}`,
+        `• Horario preferido: ${slot}`,
+        `• Cantidad de clases: ${count}`,
+        `• Modalidad: ${modeText}`,
+        `• Total estimado: ${formatCLP(total)} CLP`,
+        '¿Me confirmas disponibilidad de cupo?'
+      ].join('\n');
+
+      window.open(buildWhatsAppUrl(message), '_blank', 'noopener,noreferrer');
+    }
+
+    function copyPhone() {
+      const num = '+56 9 7434 5004';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(num);
+      }
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // 3D Tilt on Desktop
+    function tiltCard(e, el) {
+      if (window.innerWidth < 900) return;
+      const rect = el.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      el.style.transform = `rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
+    }
+    function resetTilt(el) { el.style.transform = ''; }
+
+    // Modals
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    function openSyllabusModal(key) {
+      const p = PROGRAMS[key];
+      const html = `
+        <p>${p.desc}</p>
+        ${p.syllabus.map(item => `
+          <div class="syllabus-card">
+            <strong>${item.title}</strong>
+            <div>${item.text}</div>
+          </div>
+        `).join('')}
+        <div style="margin-top:6px;">
+          <button type="button" class="btn btn-coral" onclick="closeModal(); goToEnroll('${key}')">Inscribirme en ${p.shortTitle}</button>
+        </div>
+      `;
+      openModal(`Temario · ${p.name}`, html);
+    }
+
+    function openCompareModal() {
+      const html = `
+        <p>El primer semestre tiene focos y ramos distintos según tu vía de ingreso a la UC. Cada ramo tiene su propio día en febrero:</p>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Aspecto</th>
+              <th>College UC</th>
+              <th>Ingeniería Civil UC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ramos científicos S1</strong></td>
+              <td>Precálculo (MAT1000), Biología de la Célula (BIO141C) y Física General (FIS109C) — todos por separado.</td>
+              <td>Cálculo I (MAT1610) y Química para Ingeniería (QIM100E) — cada uno por separado.</td>
+            </tr>
+            <tr>
+              <td><strong>Principal desafío</strong></td>
+              <td>Equilibrar tres áreas distintas cuidando tu promedio desde el inicio para el traspaso o Major.</td>
+              <td>Salto directo a cálculo diferencial y química cuantitativa con interrogaciones de desarrollo.</td>
+            </tr>
+            <tr>
+              <td><strong>Días en febrero</strong></td>
+              <td>Martes (Precálculo), Miércoles (Biología de la Célula) y Jueves (Física General).</td>
+              <td>Viernes (Cálculo I) y Sábado (Química para Ingeniería).</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+      openModal('Diferencias: College UC vs. Ingeniería Civil UC', html);
+    }
+
+    function openModalitiesModal() {
+      const html = `
+        <div class="syllabus-card">
+          <strong>Solo Clases en Vivo · $20.000 por clase</strong>
+          <div>Participación en sesiones online en vivo en secciones reducidas de máximo 8 alumnos, enfocadas en ejercicios y resolución de dudas en tiempo real.</div>
+        </div>
+        <div class="syllabus-card">
+          <strong>Plan Completo · $20.000 por clase + $14.990 tarifa fija</strong>
+          <div>Desbloquea todo el material complementario del programa: videos de materia, guías 100% originales, revisión personalizada de guías con feedback individual y, en Nivelación PAES, ensayos reales de M1 y M2.</div>
+        </div>
+      `;
+      openModal('Modalidades y qué incluye cada una', html);
+    }
+
+    // Progress bar, spotlight, ESC
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }, { passive: true });
+
+    window.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+      document.documentElement.style.setProperty('--my', e.clientY + 'px');
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Ambient Particle Network Canvas
+    (function initCanvas() {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, pts;
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(44, Math.max(18, Math.floor(w / 34)));
+        pts = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.32,
+          vy: (Math.random() - 0.5) * 0.32,
+          r: Math.random() * 1.6 + 0.8
+        }));
+      }
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.42)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          for (let j = i + 1; j < pts.length; j++) {
+            const q = pts[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 130) {
+              ctx.strokeStyle = `rgba(45, 212, 191, ${(1 - dist / 130) * 0.14})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      tick();
+    })();
+
+    // Init with URL parameter support (?programa=paes|precalculo|college|civil)
+    (function init() {
+      const params = new URLSearchParams(window.location.search);
+      const paramProg = (params.get('programa') || '').toLowerCase();
+      const initial = PROGRAMS[paramProg] ? paramProg : 'paes';
+      currentProgram = initial;
+      renderProgramCards();
+      selectProgram(initial, false);
+      populateFormOptions(initial);
+    })();
+  </script>
+</body>
+</html>
